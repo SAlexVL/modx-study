@@ -1,0 +1,18 @@
+# Папки IDE
+.idea/
+.vscode/
+*.log
+
+# MODX Кэш (он генерируется сам, в гите ему делать нечего)
+www/core/cache/*
+
+# Конфиги с паролями (НИКОГДА не должны попасть в публичный доступ)
+www/core/config/config.inc.php
+www/config.core.php
+www/manager/config.core.php
+www/connectors/config.core.php
+
+# Картинки/файлы, загруженные через админку (обычно они весят много, для кода не нужны)
+# Пока можем оставить закомментированным, если хочешь их хранить,
+# но на больших проектах папку assets/images обычно игнорируют.
+# www/assets/images/*

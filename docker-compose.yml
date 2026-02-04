@@ -1,0 +1,25 @@
+services:
+  # Наш веб-сервер (PHP + Apache)
+  web:
+    build: ./docker         # Собираем образ из папки docker
+    ports:
+      - "8080:80"           # Сайт будет доступен по адресу http://localhost:8080
+    volumes:
+      - ./www:/var/www/html # Прокидываем папку www внутрь контейнера
+    depends_on:
+      - db
+
+  # База данных
+  db:
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: modx_db
+      MYSQL_USER: modx_user
+      MYSQL_PASSWORD: modx_password
+    volumes:
+      - db_data:/var/lib/mysql # Чтобы база не стиралась при перезапуске
+
+volumes:
+  db_data:
